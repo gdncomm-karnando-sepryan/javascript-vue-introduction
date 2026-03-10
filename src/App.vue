@@ -9,6 +9,10 @@ import { RouterView, RouterLink } from 'vue-router';
         <h1>Product Catalog</h1>
       </RouterLink>
       <p class="subtitle">Vue 3 + Vite + Pinia + Vue Router Demo</p>
+      <nav class="app-nav">
+        <RouterLink to="/">Products</RouterLink>
+        <RouterLink to="/lessons">Lessons</RouterLink>
+      </nav>
     </header>
 
     <main class="app-main">
@@ -43,6 +47,28 @@ import { RouterView, RouterLink } from 'vue-router';
   margin: 0.25rem 0 0;
   font-size: 0.9rem;
   color: var(--color-text-light);
+}
+
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.app-nav a {
+  text-decoration: none;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.app-nav a:hover,
+.app-nav a.router-link-active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
 }
 
 .app-main {
