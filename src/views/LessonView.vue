@@ -1,15 +1,15 @@
 <script setup>
-import { computed, watch, nextTick, ref } from 'vue';
+import { computed } from 'vue';
 import { useRoute, RouterLink } from 'vue-router';
 import { lessons, findLessonBySlug } from '../data/lessons.js';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import 'highlight.js/styles/github-dark.min.css';
+import CodePlayground from '../components/CodePlayground.vue';
 
 hljs.registerLanguage('javascript', javascript);
 
 const route = useRoute();
-const codeRef = ref(null);
 
 const lesson = computed(() => findLessonBySlug(route.params.slug));
 
@@ -24,21 +24,6 @@ const prevLesson = computed(() =>
 const nextLesson = computed(() =>
   currentIndex.value < lessons.length - 1 ? lessons[currentIndex.value + 1] : null
 );
-
-const highlightedCode = computed(() => {
-  if (!lesson.value) return '';
-  return hljs.highlight(lesson.value.code, { language: 'javascript' }).value;
-});
-
-watch(
-  () => route.params.slug,
-  async () => {
-    await nextTick();
-    if (codeRef.value) {
-      codeRef.value.scrollTop = 0;
-    }
-  }
-);
 </script>
 
 <template>
@@ -51,9 +36,7 @@ watch(
       <p class="lesson-desc">{{ lesson.description }}</p>
     </div>
 
-    <div class="code-container" ref="codeRef">
-      <pre><code class="hljs language-javascript" v-html="highlightedCode"></code></pre>
-    </div>
+    <CodePlayground :initialCode="lesson.code" :key="lesson.slug" />
 
     <nav class="lesson-nav">
       <RouterLink
@@ -123,25 +106,6 @@ watch(
   margin: 0;
   color: var(--color-text-light);
   font-size: 0.9rem;
-}
-
-.code-container {
-  border-radius: 8px;
-  overflow-x: auto;
-  margin-bottom: 1.5rem;
-  border: 1px solid #30363d;
-}
-
-.code-container pre {
-  margin: 0;
-  padding: 1.5rem;
-}
-
-.code-container code {
-  font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.85rem;
-  line-height: 1.7;
-  white-space: pre;
 }
 
 .lesson-nav {
